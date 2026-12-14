@@ -1,6 +1,6 @@
 # AI 精灵伴学 · 华为ICT大赛参赛作品源码
 
-> **参赛分支：`dev-ours`** —— 本分支是「AI 精灵伴学」的完整改造版源码；`master` / `dev` 是上游小智固件原版，请勿用原版复现本作品。
+> **参赛仓库（GitHub）：`https://github.com/xi-er-wei/ai-jingling-banxue`**　默认分支 `main` 即「AI 精灵伴学」完整改造版源码；镜像仓库 gitcode：`https://gitcode.com/qq_20688111/xiaozhi-master`（参赛代码在 `dev-ours` 分支）。`master` / `dev` 是上游小智固件原版，请勿用原版复现本作品。
 
 ## 作品与队伍信息
 
@@ -24,7 +24,7 @@
 ## 目录结构（参赛代码）
 
 ```
-xiaozhi-master/  (当前分支 dev-ours)
+ai-jingling-banxue/  (GitHub 默认分支 main)
 ├── ClbowAgent/                    # Python 服务端
 │   ├── src/
 │   │   ├── websocket/             # 语音链路：audio_server / ASR / TTS / opus
@@ -39,6 +39,8 @@ xiaozhi-master/  (当前分支 dev-ours)
 ├── 技术设计文档（见 project 目录）
 └── README.md
 ```
+
+> **大二进制资源说明**：`knowledge_index.json`（6MB 数据集索引）、教材 PDF、音乐 mp3、固件 bin 等较大二进制文件，因上传限制未包含在本仓库；数据集可用 `build_index.py` 从教材 PDF 重新生成，音乐为可选功能资源，不影响核心学习闭环复现。
 
 ## 快速复现（先看这一节）
 
