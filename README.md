@@ -40,7 +40,7 @@ ai-jingling-banxue/  (GitHub 默认分支 main)
 └── README.md
 ```
 
-> **大二进制资源说明**：`knowledge_index.json`（6MB 数据集索引）、教材 PDF、音乐 mp3、固件 bin 等较大二进制文件，因上传限制未包含在本仓库；数据集可用 `build_index.py` 从教材 PDF 重新生成，音乐为可选功能资源，不影响核心学习闭环复现。
+> **大二进制资源说明**：`knowledge_index.json`（数据集索引）、教材 PDF、音乐 mp3、固件 bin 等较大二进制文件因单文件大小限制未含在本仓库；完整版本见 gitcode 镜像 `dev-ours` 分支。数据集索引可由 `build_index.py` 从教材 PDF 重新生成，音乐为可选功能，均不影响核心学习闭环复现。
 
 ## 快速复现（先看这一节）
 
