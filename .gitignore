@@ -1,0 +1,68 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# === 敏感文件 ===
+.env
+
+# === IDE/工具缓存 ===
+.vscode/
+.idea/
+.arts/
+.codeartsdoer/
+.codegraph/
+.DS_Store
+Thumbs.db
+.clangd
+.cache
+
+# === 构建产物 ===
+build/
+dist/
+releases/
+*.bin
+*.elf
+*.map
+# 固件升级包纳入版本控制 (OTA 推送给设备的 bin)
+!ClbowAgent/firmware/*.bin
+
+# === ESP-IDF ===
+managed_components/
+dependencies.lock
+sdkconfig
+sdkconfig.old
+main/assets/lang_config.h
+main/mmap_generate_emoji.h
+mmap_generate_*.h
+
+# === 临时/缓存文件 ===
+*.log
+debug_*.wav
+debug_record*.wav
+response*.wav
+*.pcm
+tts_cache/
+
+# === 模型文件 ===
+src/websocket/models/
+src/vits_chinese/*.pth
+src/vits_chinese/bert/prosody_model.pt
+src/vits_chinese/vits_infer_out/
+
+# === 其他 ===
+tmp/
+.devcontainer/
+.sisyphus/.arts/
+play_music_cache.wav
+ClbowAgent/src/agents/english_knowledge/chroma_db/
+.deploy/
+

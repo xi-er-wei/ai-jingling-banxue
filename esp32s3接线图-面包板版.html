@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>小智 ESP32-S3 接线图（面包板版 / bread-compact-wifi-lcd）</title>
+<style>
+  :root{
+    --power:#E74C3C; --gnd:#2C3E50; --mic:#3498DB; --amp:#27AE60;
+    --lcd:#8E44AD; --other:#E67E22; --bg:#f6f7f9; --ink:#1f2933;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;padding:28px 32px 48px;background:var(--bg);color:var(--ink);
+       font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.6;}
+  h1{margin:0 0 4px;font-size:24px;}
+  h2{margin:34px 0 10px;font-size:17px;border-left:4px solid var(--lcd);padding-left:10px;}
+  .sub{color:#52606d;font-size:13px;margin-bottom:18px;}
+  .card{background:#fff;border:1px solid #e4e7eb;border-radius:10px;padding:16px 18px;
+        box-shadow:0 1px 2px rgba(0,0,0,.04);}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;margin:12px 0 0;}
+  .legend span{display:flex;align-items:center;gap:6px;}
+  .swatch{width:14px;height:4px;border-radius:2px;display:inline-block;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px;}
+  th,td{border:1px solid #e4e7eb;padding:7px 10px;text-align:left;}
+  th{background:#f0f4f8;font-weight:600;}
+  td.pin{font-family:Consolas,monospace;font-weight:600;white-space:nowrap;}
+  .mods{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .note{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:12px 16px;font-size:13.5px;}
+  .note b{color:#92400e;}
+  .diff{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:12px 16px;font-size:13.5px;}
+  .diff b{color:#1e40af;}
+  ul{margin:6px 0 0 18px;padding:0;}
+  li{margin:3px 0;}
+  code{background:#f0f4f8;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:13px;}
+  .foot{margin-top:26px;color:#7b8794;font-size:12.5px;}
+  @media print{body{background:#fff;padding:10px;} .card{box-shadow:none;} h2{page-break-after:avoid;}}
+</style>
+</head>
+<body>
+
+<h1>小智 ESP32-S3 接线图</h1>
+<p class="sub">
+  目标板型：<b>bread-compact-wifi-lcd</b>（面包板方案）　|　主控：ESP32-S3-N16R8　|　
+  外设：INMP441 麦克风 + MAX98357A 功放 + 2.4″ TFT LCD 240×320（ILI9341）+ 喇叭
+</p>
+
+<div class="card">
+  <svg viewBox="0 0 1060 880" width="100%" style="max-width:1060px">
+    <!-- 背景网格 -->
+    <defs>
+      <marker id="dot" markerWidth="6" markerHeight="6" refX="3" refY="3">
+        <circle cx="3" cy="3" r="2.4" fill="currentColor"/>
+      </marker>
+    </defs>
+
+    <!-- ============ 主控 ============ -->
+    <rect x="415" y="150" width="230" height="600" rx="14" fill="#ffffff" stroke="#2980B9" stroke-width="3"/>
+    <text x="530" y="130" text-anchor="middle" font-size="17" font-weight="bold" fill="#2980B9">ESP32-S3-N16R8</text>
+    <text x="530" y="182" text-anchor="middle" font-size="12.5" fill="#7b8794">USB 供电 / 烧录</text>
+
+    <!-- 主控左侧引脚 -->
+    <g font-size="12.5" font-family="Consolas,monospace">
+      <text x="405" y="240" text-anchor="end">GPIO4</text>
+      <text x="405" y="280" text-anchor="end">GPIO5</text>
+      <text x="405" y="320" text-anchor="end">GPIO6</text>
+      <text x="405" y="420" text-anchor="end">GPIO0</text>
+      <text x="405" y="470" text-anchor="end">GPIO48</text>
+      <text x="405" y="620" text-anchor="end">3V3</text>
+      <text x="405" y="660" text-anchor="end">GND</text>
+      <circle cx="415" cy="236" r="4" fill="#3498DB"/><circle cx="415" cy="276" r="4" fill="#3498DB"/>
+      <circle cx="415" cy="316" r="4" fill="#3498DB"/>
+      <circle cx="415" cy="416" r="4" fill="#E67E22"/><circle cx="415" cy="466" r="4" fill="#E67E22"/>
+      <circle cx="415" cy="616" r="4" fill="#E74C3C"/><circle cx="415" cy="656" r="4" fill="#2C3E50"/>
+    </g>
+
+    <!-- 主控右侧引脚 -->
+    <g font-size="12.5" font-family="Consolas,monospace">
+      <text x="655" y="200">GPIO47</text>
+      <text x="655" y="240">GPIO21</text>
+      <text x="655" y="280">GPIO40</text>
+      <text x="655" y="320">GPIO41</text>
+      <text x="655" y="360">GPIO45</text>
+      <text x="655" y="400">GPIO42</text>
+      <text x="655" y="480">GPIO7</text>
+      <text x="655" y="520">GPIO15</text>
+      <text x="655" y="560">GPIO16</text>
+      <text x="655" y="700">5V</text>
+      <circle cx="645" cy="196" r="4" fill="#8E44AD"/><circle cx="645" cy="236" r="4" fill="#8E44AD"/>
+      <circle cx="645" cy="276" r="4" fill="#8E44AD"/><circle cx="645" cy="316" r="4" fill="#8E44AD"/>
+      <circle cx="645" cy="356" r="4" fill="#8E44AD"/><circle cx="645" cy="396" r="4" fill="#8E44AD"/>
+      <circle cx="645" cy="476" r="4" fill="#27AE60"/><circle cx="645" cy="516" r="4" fill="#27AE60"/>
+      <circle cx="645" cy="556" r="4" fill="#27AE60"/>
+      <circle cx="645" cy="696" r="4" fill="#E74C3C"/>
+    </g>
+
+    <!-- ============ INMP441 ============ -->
+    <rect x="70" y="180" width="230" height="190" rx="12" fill="#fff" stroke="#3498DB" stroke-width="2.5"/>
+    <text x="185" y="206" text-anchor="middle" font-size="15" font-weight="bold" fill="#3498DB">INMP441</text>
+    <text x="185" y="226" text-anchor="middle" font-size="12" fill="#7b8794">I2S 麦克风</text>
+    <g font-size="12.5" font-family="Consolas,monospace">
+      <text x="86" y="252">WS</text><text x="86" y="288">SCK</text><text x="86" y="324">SD</text>
+      <text x="284" y="252" text-anchor="end">VDD</text>
+      <text x="284" y="288" text-anchor="end">GND</text>
+      <text x="284" y="324" text-anchor="end">L/R</text>
+    </g>
+    <circle cx="300" cy="248" r="4" fill="#3498DB"/><circle cx="300" cy="284" r="4" fill="#3498DB"/>
+    <circle cx="300" cy="320" r="4" fill="#3498DB"/>
+
+    <!-- ============ 按键 / LED ============ -->
+    <rect x="70" y="420" width="230" height="150" rx="12" fill="#fff" stroke="#E67E22" stroke-width="2.5"/>
+    <text x="185" y="446" text-anchor="middle" font-size="15" font-weight="bold" fill="#E67E22">按键 / 状态灯</text>
+    <g font-size="12.5" font-family="Consolas,monospace">
+      <text x="86" y="482">BOOT 按钮</text><text x="86" y="522">LED 灯珠</text>
+    </g>
+    <circle cx="300" cy="478" r="4" fill="#E67E22"/><circle cx="300" cy="518" r="4" fill="#E67E22"/>
+
+    <!-- ============ LCD ============ -->
+    <rect x="760" y="140" width="250" height="300" rx="12" fill="#fff" stroke="#8E44AD" stroke-width="2.5"/>
+    <text x="885" y="166" text-anchor="middle" font-size="15" font-weight="bold" fill="#8E44AD">2.4″ TFT LCD 240×320</text>
+    <text x="885" y="186" text-anchor="middle" font-size="12" fill="#7b8794">SPI 模组（ILI9341 参数）</text>
+    <g font-size="12.5" font-family="Consolas,monospace">
+      <text x="776" y="212">SDA / MOSI</text><text x="776" y="252">SCL / SCK</text>
+      <text x="776" y="292">DC / RS</text><text x="776" y="332">CS</text>
+      <text x="776" y="372">RESET</text><text x="776" y="412">LED（背光）</text>
+    </g>
+    <g font-size="12.5" font-family="Consolas,monospace">
+      <text x="994" y="212" text-anchor="end">VCC</text>
+      <text x="994" y="252" text-anchor="end">GND</text>
+      <text x="994" y="420" text-anchor="end" fill="#aaa">MISO 悬空</text>
+    </g>
+    <circle cx="750" cy="208" r="4" fill="#8E44AD"/><circle cx="750" cy="248" r="4" fill="#8E44AD"/>
+    <circle cx="750" cy="288" r="4" fill="#8E44AD"/><circle cx="750" cy="328" r="4" fill="#8E44AD"/>
+    <circle cx="750" cy="368" r="4" fill="#8E44AD"/><circle cx="750" cy="408" r="4" fill="#8E44AD"/>
+    <circle cx="1010" cy="208" r="4" fill="#E74C3C"/><circle cx="1010" cy="248" r="4" fill="#2C3E50"/>
+
+    <!-- ============ MAX98357A ============ -->
+    <rect x="760" y="470" width="250" height="180" rx="12" fill="#fff" stroke="#27AE60" stroke-width="2.5"/>
+    <text x="885" y="496" text-anchor="middle" font-size="15" font-weight="bold" fill="#27AE60">MAX98357A</text>
+    <text x="885" y="516" text-anchor="middle" font-size="12" fill="#7b8794">I2S 功放</text>
+    <g font-size="12.5" font-family="Consolas,monospace">
+      <text x="776" y="542">DIN</text><text x="776" y="582">BCLK</text><text x="776" y="622">LRCLK / LRC</text>
+    </g>
+    <g font-size="12.5" font-family="Consolas,monospace">
+      <text x="994" y="542" text-anchor="end">VIN</text>
+      <text x="994" y="582" text-anchor="end">GND</text>
+      <text x="994" y="630" text-anchor="end" fill="#aaa">GAIN 悬空</text>
+    </g>
+    <circle cx="750" cy="538" r="4" fill="#27AE60"/><circle cx="750" cy="578" r="4" fill="#27AE60"/>
+    <circle cx="750" cy="618" r="4" fill="#27AE60"/>
+    <circle cx="1010" cy="538" r="4" fill="#E74C3C"/><circle cx="1010" cy="578" r="4" fill="#2C3E50"/>
+
+    <!-- ============ 喇叭 ============ -->
+    <rect x="800" y="700" width="200" height="90" rx="12" fill="#fff" stroke="#27AE60" stroke-width="2.5"/>
+    <text x="900" y="736" text-anchor="middle" font-size="15" font-weight="bold" fill="#27AE60">扬声器</text>
+    <text x="900" y="760" text-anchor="middle" font-size="12" fill="#7b8794">4Ω / 8Ω</text>
+
+    <!-- ============ 电源汇流条 ============ -->
+    <rect x="70" y="800" width="940" height="46" rx="10" fill="#fdf2f2" stroke="#E74C3C" stroke-width="2"/>
+    <text x="540" y="829" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#E74C3C">
+      3V3 → INMP441 VDD + LCD VCC　　|　　5V → MAX98357A VIN　　|　　GND → 所有模块共地
+    </text>
+
+    <!-- ============ 连线：麦克风（蓝） ============ -->
+    <path d="M300,248 L415,236" stroke="#3498DB" stroke-width="2.5" fill="none"/>
+    <path d="M300,284 L415,276" stroke="#3498DB" stroke-width="2.5" fill="none"/>
+    <path d="M300,320 L415,316" stroke="#3498DB" stroke-width="2.5" fill="none"/>
+    <path d="M300,284 L340,284 L340,660 L415,656" stroke="#2C3E50" stroke-width="2" fill="none" opacity=".8"/>
+    <path d="M300,320 L360,320 L360,720 L415,720 L415,660" stroke="#2C3E50" stroke-width="2" fill="none" opacity=".55" stroke-dasharray="5 4"/>
+
+    <!-- ============ 连线：按键 / LED（橙） ============ -->
+    <path d="M300,478 L415,416" stroke="#E67E22" stroke-width="2.5" fill="none"/>
+    <path d="M300,518 L415,466" stroke="#E67E22" stroke-width="2.5" fill="none"/>
+
+    <!-- ============ 连线：LCD（紫） ============ -->
+    <path d="M750,208 L645,196" stroke="#8E44AD" stroke-width="2.5" fill="none"/>
+    <path d="M750,248 L645,236" stroke="#8E44AD" stroke-width="2.5" fill="none"/>
+    <path d="M750,288 L645,276" stroke="#8E44AD" stroke-width="2.5" fill="none"/>
+    <path d="M750,328 L645,316" stroke="#8E44AD" stroke-width="2.5" fill="none"/>
+    <path d="M750,368 L645,356" stroke="#8E44AD" stroke-width="2.5" fill="none"/>
+    <path d="M750,408 L645,396" stroke="#8E44AD" stroke-width="2.5" fill="none"/>
+    <path d="M1010,208 L1030,208 L1030,616 L415,616" stroke="#E74C3C" stroke-width="2" fill="none"/>
+    <path d="M1010,248 L1040,248 L1040,656 L415,656" stroke="#2C3E50" stroke-width="2" fill="none"/>
+
+    <!-- ============ 连线：功放（绿） ============ -->
+    <path d="M750,538 L645,476" stroke="#27AE60" stroke-width="2.5" fill="none"/>
+    <path d="M750,578 L645,516" stroke="#27AE60" stroke-width="2.5" fill="none"/>
+    <path d="M750,618 L645,556" stroke="#27AE60" stroke-width="2.5" fill="none"/>
+    <path d="M1010,538 L1025,538 L1025,696 L645,696" stroke="#E74C3C" stroke-width="2" fill="none"/>
+    <path d="M1010,578 L1035,578 L1035,660 L415,660" stroke="#2C3E50" stroke-width="2" fill="none" opacity=".9"/>
+
+    <!-- ============ 喇叭连线 ============ -->
+    <path d="M885,650 L885,700" stroke="#27AE60" stroke-width="3" fill="none"/>
+    <path d="M915,650 L915,660 L700,660 L700,700 L900,700" stroke="#27AE60" stroke-width="3" fill="none" opacity=".55"/>
+
+    <!-- 标注 -->
+    <text x="530" y="866" text-anchor="middle" font-size="12" fill="#7b8794">
+      I2S 采用 Simplex：麦克风与功放各走独立时钟线，切勿共线
+    </text>
+  </svg>
+
+  <div class="legend">
+    <span><i class="swatch" style="background:#E74C3C"></i>电源 3V3 / 5V</span>
+    <span><i class="swatch" style="background:#2C3E50"></i>GND 共地</span>
+    <span><i class="swatch" style="background:#3498DB"></i>麦克风 I2S</span>
+    <span><i class="swatch" style="background:#27AE60"></i>功放 I2S / 喇叭</span>
+    <span><i class="swatch" style="background:#8E44AD"></i>LCD SPI</span>
+    <span><i class="swatch" style="background:#E67E22"></i>按键 / 状态灯</span>
+  </div>
+</div>
+
+<h2>引脚对照表（照此逐根接线）</h2>
+<div class="card">
+  <table>
+    <tr><th>ESP32-S3</th><th>接到模块</th><th>模块引脚</th><th>说明</th></tr>
+    <tr><td class="pin">GPIO4</td><td>INMP441 麦克风</td><td class="pin">WS</td><td>I2S 字选择（LR 时钟）</td></tr>
+    <tr><td class="pin">GPIO5</td><td>INMP441 麦克风</td><td class="pin">SCK</td><td>I2S 位时钟</td></tr>
+    <tr><td class="pin">GPIO6</td><td>INMP441 麦克风</td><td class="pin">SD</td><td>麦克风数据 → ESP32</td></tr>
+    <tr><td class="pin">GPIO7</td><td>MAX98357A 功放</td><td class="pin">DIN</td><td>音频数据 → 功放</td></tr>
+    <tr><td class="pin">GPIO15</td><td>MAX98357A 功放</td><td class="pin">BCLK</td><td>I2S 位时钟</td></tr>
+    <tr><td class="pin">GPIO16</td><td>MAX98357A 功放</td><td class="pin">LRCLK</td><td>I2S 左右时钟</td></tr>
+    <tr><td class="pin">GPIO47</td><td>TFT LCD</td><td class="pin">SDA / MOSI</td><td>SPI 数据</td></tr>
+    <tr><td class="pin">GPIO21</td><td>TFT LCD</td><td class="pin">SCL / SCK</td><td>SPI 时钟</td></tr>
+    <tr><td class="pin">GPIO40</td><td>TFT LCD</td><td class="pin">DC / RS</td><td>数据 / 命令选择</td></tr>
+    <tr><td class="pin">GPIO41</td><td>TFT LCD</td><td class="pin">CS</td><td>片选</td></tr>
+    <tr><td class="pin">GPIO45</td><td>TFT LCD</td><td class="pin">RESET</td><td>复位</td></tr>
+    <tr><td class="pin">GPIO42</td><td>TFT LCD</td><td class="pin">LED（背光）</td><td>背光，PWM 调光（已确认，方案 A）</td></tr>
+    <tr><td class="pin">GPIO0</td><td>BOOT 按键</td><td class="pin">—</td><td>短按触发对话 / 长按配网</td></tr>
+    <tr><td class="pin">GPIO48</td><td>状态 LED</td><td class="pin">—</td><td>运行状态指示</td></tr>
+    <tr><td class="pin">3V3</td><td>INMP441 / LCD</td><td class="pin">VDD / VCC</td><td>3.3V 供电</td></tr>
+    <tr><td class="pin">5V</td><td>MAX98357A</td><td class="pin">VIN</td><td>从 USB 5V 取电</td></tr>
+    <tr><td class="pin">GND</td><td>全部模块</td><td class="pin">GND</td><td>必须共地</td></tr>
+    <tr><td class="pin">—</td><td>INMP441</td><td class="pin">L/R</td><td>接 GND（选左声道，必须接）</td></tr>
+    <tr><td class="pin">—</td><td>MAX98357A</td><td class="pin">GAIN</td><td>悬空（默认 9dB 增益）</td></tr>
+    <tr><td class="pin">—</td><td>TFT LCD</td><td class="pin">MISO / SDO</td><td>悬空（只写不读）</td></tr>
+    <tr><td class="pin">—</td><td>MAX98357A</td><td class="pin">OUT+ / OUT−</td><td>接喇叭两端，不要接 GND</td></tr>
+  </table>
+</div>
+
+<h2>电源</h2>
+<div class="card">
+  <ul>
+    <li><b>3V3</b> → INMP441 的 <code>VDD</code>、LCD 的 <code>VCC</code>（两者都是 3.3V 器件）</li>
+    <li><b>5V</b>（USB VBUS）→ MAX98357A 的 <code>VIN</code>，功放输出功率更足</li>
+    <li><b>GND</b> → 所有模块共地（麦克风、功放、LCD 的 GND 全部接到同一地）</li>
+  </ul>
+</div>
+
+<h2>注意事项</h2>
+<div class="card note">
+  <ul>
+    <li><b>I2S 是 Simplex（分离）模式</b>：麦克风用 <code>GPIO4/5/6</code>，功放用 <code>GPIO7/15/16</code>，
+        <b>两组时钟线完全独立</b>，绝不能把麦克风的 SCK/WS 与功放的 BCLK/LRCLK 接在一起。</li>
+    <li><b>INMP441 的 L/R 必须接 GND</b>，否则左/右声道不确定，会出现无声或串音。</li>
+    <li><b>喇叭接功放的 OUT+ / OUT−</b>，是差分输出，<b>任何一端都不能接地</b>，否则会烧功放。</li>
+    <li>固件采样率：输入 <b>16000</b>、输出 <b>24000</b>（与本板型默认一致，固件自带重采样）。</li>
+    <li>接线完成后先只插 USB 看串口日志，确认能启动、能配网，再逐步排查音频与屏幕。</li>
+  </ul>
+</div>
+
+<h2>与老师原图的差异（仅两处）</h2>
+<div class="card diff">
+  <ul>
+    <li><b>屏幕参数用我们的</b>：屏幕控制器按 <code>CONFIG_LCD_ILI9341_240X320</code> 编译
+        （老师原图标注 ST7789/ILI9341，其固件默认走 ST7789）。
+        本页屏参数：240×320、MIRROR_X=true、MIRROR_Y=false、INVERT=true、BGR、offset 0/0、SPI_MODE 0。</li>
+    <li><b>背光（LED 脚）</b>：按<b>方案 A</b>接（<code>LED → GPIO42</code>，PWM 调光），与老师原图一致，<b>已确认</b>。
+        固件侧对应 <code>DISPLAY_BACKLIGHT_PIN = GPIO42</code>，板级代码用 <code>PwmBacklight</code>（LEDC）驱动，
+        亮度还可由 MCP / 语音指令调节。<b>若实测偏暗或闪烁</b>，改<b>方案 B</b>：把 <code>LED</code> 直接接 <code>3V3</code>，不接 GPIO42（亮度不可调）。</li>
+  </ul>
+  <p style="margin:8px 0 0">其余接线与老师原图<b>逐项一致</b>。固件板型 = <code>bread-compact-wifi-lcd</code>，输出采样率 24000。</p>
+</div>
+
+<p class="foot">
+  生成于 2026-10-20　|　对应固件：小智 xiaozhi-esp32（基线 2.5.2）+ 本项目退出词修复　|　
+  屏幕：2.4″ TFT 240×320（丝印 KMRTM24024-SPI / HC028B42）
+</p>
+
+</body>
+</html>

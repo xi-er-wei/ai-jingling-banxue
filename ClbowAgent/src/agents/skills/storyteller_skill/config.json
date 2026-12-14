@@ -1,0 +1,14 @@
+{
+  "name": "storyteller_skill",
+  "description": "当用户请求你讲故事、说个笑话、或者哄睡时，调用此技能生成生动有趣的故事。",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "topic": {
+        "type": "string",
+        "description": "故事的主题、主角或者用户提供的情境要求"
+      }
+    },
+    "required": ["topic"]
+  }
+}
