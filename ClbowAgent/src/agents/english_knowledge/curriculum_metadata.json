@@ -1,0 +1,217 @@
+{
+  "3": {
+    "grade_name": "三年级",
+    "total_words": 150,
+    "scenarios": [
+      {
+        "name": "问候与自我介绍 (Greetings & Introduction)",
+        "words": ["hello", "hi", "good", "morning", "afternoon", "name", "my", "your", "is", "am", "what", "goodbye", "bye", "nice", "meet", "you"],
+        "sentences": [
+          "Hello, I'm Mike.",
+          "What's your name? My name is Sarah.",
+          "Good morning! Good afternoon!",
+          "Nice to meet you. Nice to meet you, too."
+        ]
+      },
+      {
+        "name": "数字与颜色 (Numbers & Colors)",
+        "words": ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "red", "blue", "yellow", "green", "black", "white", "orange", "brown"],
+        "sentences": [
+          "How many pens? One, two, three...",
+          "I see red. Show me green.",
+          "What color is it? It's blue."
+        ]
+      },
+      {
+        "name": "身体部位与动物 (Body Parts & Animals)",
+        "words": ["head", "face", "eye", "ear", "nose", "mouth", "arm", "hand", "leg", "foot", "dog", "cat", "duck", "pig", "bear", "monkey", "rabbit", "panda"],
+        "sentences": [
+          "Touch your nose. Close your eyes.",
+          "What's this? It's a duck.",
+          "Look at the panda. It's so cute!"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "grade_name": "四年级",
+    "total_words": 200,
+    "scenarios": [
+      {
+        "name": "学校与教室 (My School & Classroom)",
+        "words": ["classroom", "window", "door", "picture", "blackboard", "light", "desk", "chair", "computer", "fan", "floor", "wall"],
+        "sentences": [
+          "Where is the computer? It's on the teacher's desk.",
+          "Let's clean the classroom. Let me clean the windows."
+        ]
+      },
+      {
+        "name": "朋友与家人 (My Friends & Family)",
+        "words": ["strong", "friendly", "quiet", "tall", "short", "thin", "hair", "shoes", "glasses", "parents", "uncle", "aunt", "cousin", "doctor", "teacher", "nurse"],
+        "sentences": [
+          "He is tall and strong. She has long hair.",
+          "What's your father's job? He is a doctor.",
+          "How many people are there in your family? Three."
+        ]
+      },
+      {
+        "name": "饮食与餐具 (Food & Drinks)",
+        "words": ["beef", "chicken", "noodles", "soup", "vegetables", "rice", "fork", "spoon", "knife", "chopsticks", "bowl", "plate", "hungry", "thirsty"],
+        "sentences": [
+          "What would you like for dinner? I'd like some beef and noodles, please.",
+          "Help yourself. Would you like some soup?"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "grade_name": "五年级",
+    "total_words": 250,
+    "scenarios": [
+      {
+        "name": "日常作息与星期 (Days of the Week & Routine)",
+        "words": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "weekend", "wash", "watch", "read", "play", "often", "sometimes"],
+        "sentences": [
+          "What do you do on weekends? I often play football.",
+          "When do you finish class? We finish class at 5 o'clock."
+        ]
+      },
+      {
+        "name": "季节与天气 (Seasons & Weather)",
+        "words": ["spring", "summer", "autumn", "winter", "season", "hot", "warm", "cool", "cold", "sunny", "rainy", "snowy", "windy", "cloudy"],
+        "sentences": [
+          "Which season do you like best? I like winter best.",
+          "Why? Because I can play in the snow."
+        ]
+      },
+      {
+        "name": "家务与能力 (Activities & Housework)",
+        "words": ["sing", "dance", "cook", "swim", "draw", "clean", "water", "sweep", "kung fu", "helpful", "polite", "hard-working"],
+        "sentences": [
+          "Can you do any kung fu? Yes, I can.",
+          "What can you do for your mom? I can sweep the floor."
+        ]
+      }
+    ]
+  },
+  "6": {
+    "grade_name": "六年级",
+    "total_words": 250,
+    "scenarios": [
+      {
+        "name": "交通与旅游 (Traffic & Travel)",
+        "words": ["subway", "train", "plane", "ship", "bus", "bike", "taxi", "foot", "stop", "go", "slow", "wait", "museum", "bookstore", "hospital", "cinema"],
+        "sentences": [
+          "How do you go to school? I go to school on foot.",
+          "Where is the cinema? It's next to the bookstore."
+        ]
+      },
+      {
+        "name": "兴趣与计划 (Hobbies & Future Plans)",
+        "words": ["hobby", "singing", "dancing", "reading", "drawing", "stamp", "comic", "tonight", "tomorrow", "next week", "post office", "letter"],
+        "sentences": [
+          "What is your hobby? My hobby is reading stories.",
+          "What are you going to do tomorrow? I am going to buy a comic book."
+        ]
+      },
+      {
+        "name": "过去发生的活动 (Past Events)",
+        "words": ["yesterday", "last", "cleaned", "washed", "watched", "stayed", "saw", "went", "read", "bought", "ate", "slept", "cold", "fever"],
+        "sentences": [
+          "What did you do yesterday? I watched TV and cleaned my room.",
+          "Did you go to the park? No, I stayed at home."
+        ]
+      }
+    ]
+  },
+  "7": {
+    "grade_name": "七年级",
+    "total_words": 400,
+    "scenarios": [
+      {
+        "name": "个人兴趣与俱乐部 (Hobbies & Clubs)",
+        "words": ["guitar", "piano", "violin", "drums", "chess", "dance", "sing", "speak", "join", "club", "write", "show", "tell", "story"],
+        "sentences": [
+          "Can you play the guitar? Yes, I can. I want to join the music club.",
+          "What club do you want to join? I want to join the chess club."
+        ]
+      },
+      {
+        "name": "时间与日常作息 (Time & Daily Routines)",
+        "words": ["shower", "teeth", "brush", "usually", "never", "early", "late", "job", "station", "night", "group", "past", "quarter", "homework"],
+        "sentences": [
+          "What time do you usually get up? I usually get up at six thirty.",
+          "He always brushes his teeth after eating."
+        ]
+      },
+      {
+        "name": "交通与出行 (Transportation & Commutes)",
+        "words": ["train", "bus", "subway", "ride", "walk", "kilometer", "mile", "minute", "station", "cross", "bridge", "river", "village"],
+        "sentences": [
+          "How do you get to school? I ride my bike to school.",
+          "How long does it take? It takes about twenty minutes."
+        ]
+      }
+    ]
+  },
+  "8": {
+    "grade_name": "八年级",
+    "total_words": 500,
+    "scenarios": [
+      {
+        "name": "假期经历与活动频率 (Vacations & Frequency)",
+        "words": ["vacation", "camp", "beach", "museum", "guide", "relative", "exercise", "health", "habit", "diet", "active", "online", "program"],
+        "sentences": [
+          "Where did you go on vacation? I went to summer camp.",
+          "How often do you exercise? I exercise three times a week."
+        ]
+      },
+      {
+        "name": "事物比较与选择 (Comparisons & Preferences)",
+        "words": ["outgoing", "serious", "athletic", "talented", "quieter", "cheaper", "comfortable", "creative", "performer", "screen", "seat", "service"],
+        "sentences": [
+          "Who is more outgoing, you or your friend? I think my friend is.",
+          "Which movie theater has the most comfortable seats? Town Cinema does."
+        ]
+      },
+      {
+        "name": "日常家务与礼貌请求 (Household Chores & Requests)",
+        "words": ["rubbish", "fold", "sweep", "floor", "clean", "borrow", "lend", "finger", "hate", "task", "pass", "drop", "provide"],
+        "sentences": [
+          "Could you please sweep the floor? Sure, no problem.",
+          "Could I borrow your dictionary? Yes, here you are."
+        ]
+      }
+    ]
+  },
+  "9": {
+    "grade_name": "九年级",
+    "total_words": 600,
+    "scenarios": [
+      {
+        "name": "英语学习策略与方法 (English Learning Strategies)",
+        "words": ["textbook", "conversation", "pronunciation", "aloud", "grammar", "pattern", "expression", "memorize", "discover", "secret", "repeat"],
+        "sentences": [
+          "How do you study for an English test? I study by making flashcards.",
+          "Have you ever had a conversation with a native speaker?"
+        ]
+      },
+      {
+        "name": "风俗礼仪与社交习惯 (Customs & Table Manners)",
+        "words": ["custom", "supposed", "expected", "bow", "shake", "hands", "kiss", "greet", "behave", "impolite", "chopsticks", "manners", "host"],
+        "sentences": [
+          "You're supposed to shake hands when you meet someone for the first time.",
+          "In China, you are not supposed to stick your chopsticks into your food."
+        ]
+      },
+      {
+        "name": "发明历史与被动语态 (Inventions & Passive Voice)",
+        "words": ["invent", "discover", "by", "accident", "ruler", "battery", "slippers", "divide", "sudden", "mention", "nearly", "produce"],
+        "sentences": [
+          "When was the telephone invented? It was invented in 1876.",
+          "Potato chips were invented by accident by a chef named George Crum."
+        ]
+      }
+    ]
+  }
+}
