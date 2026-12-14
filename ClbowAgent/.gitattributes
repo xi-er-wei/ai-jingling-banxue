@@ -1,0 +1,4 @@
+# 设置 Git LFS 追踪大文件 (超过100M的常见AI模型、压缩包、媒体文件)
+
+# AI Models and Data
+*.onnx filter=lfs diff=lfs merge=lfs -text
